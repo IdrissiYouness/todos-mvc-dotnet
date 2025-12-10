@@ -1,0 +1,56 @@
+## Visual Studio & .NET Core ##
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+## User-specific files (Local workspace settings) ##
+*.suo
+*.user
+*.userprefs
+
+## Build results ##
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+
+## Visual Studio Code ##
+.vscode/
+
+## OS Generated Files (Mac & Windows) ##
+.DS_Store
+thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## ASP.NET Core & Web specifics ##
+# Ignore local development settings that might contain secrets
+appsettings.Development.json
+appsettings.local.json
+
+# Logs
+*.log
+
+# Front-end dependencies (Optional: Un-comment if you use npm/yarn)
+# node_modules/
+# wwwroot/lib/
+
+## Test results ##
+TestResults/
+
+## NuGet ##
+*.nupkg
+# The packages folder can generally be ignored because of Package Restore
+**/packages/*
+# except build/, which is used as an MSBuild target.
+!**/packages/build/
+
+## Rider (JetBrains) ##
+.idea/
+*.sln.iml
