@@ -7,8 +7,4 @@
     <RootNamespace>todos_mvc_dotnet</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
 </Project>

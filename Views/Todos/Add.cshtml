@@ -1,0 +1,37 @@
+@model todos_mvc_dotnet.ViewModels.TodoAddVm
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Todo</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-4">Add New Todo</h1>
+
+    <form asp-controller="Todos" asp-action="Add" method="post">
+        <div class="mb-3">
+            <label asp-for="Libelle" class="form-label"></label>
+            <input asp-for="Libelle" type="text" class="form-control" style="max-width: 400px;" />
+            <span asp-validation-for="Libelle" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" rows="4" class="form-control" style="max-width: 400px;"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DateLimite" class="form-label"></label>
+            <input asp-for="DateLimite" type="date" class="form-control" style="max-width: 400px;" />
+            <span asp-validation-for="DateLimite" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Add Todo</button>
+            <a asp-controller="Todos" asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
