@@ -16,5 +16,5 @@ public class TodoAddVm
     
     //dont ask about state when adding a _todo, it will be set to "_todo" by default
     //doesnt make sense :)
-    
+
 }
