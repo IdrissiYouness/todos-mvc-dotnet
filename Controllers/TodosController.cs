@@ -8,16 +8,25 @@ namespace todos_mvc_dotnet.Controllers;
 
 public class TodosController : Controller
 {
-    const string SessionKey = "todos";
+    const string TodosSessionKey = "todos";
     ISessionManager _sessionManager;
+    private IAuthService _authService;
 
-    public TodosController(ISessionManager sessionManager)
+    public TodosController(ISessionManager sessionManager, IAuthService authService)
     {
         _sessionManager = sessionManager;
+        _authService = authService;
     }
+    
     public IActionResult Index()
     {
-        List<Todo> todos = _sessionManager.Get<List<Todo>>(SessionKey, HttpContext);
+        
+        // we check auth status using this service for now before migrating to filter attribute
+        if (!_authService.IsAuthenticated(HttpContext))
+        {
+            return RedirectToAction("Login", "Auth");
+        }
+        List<Todo> todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext);
         ViewBag.count = todos.Count;
         return View();
     }
@@ -36,19 +45,19 @@ public class TodosController : Controller
         }
         
         List<Todo> todos;
-        if (HttpContext.Session.GetString(SessionKey) == null)
+        if (HttpContext.Session.GetString(TodosSessionKey) == null)
         {
             todos = new List<Todo>();
         }
         else
         {
-            todos = _sessionManager.Get<List<Todo>>(SessionKey, HttpContext);
+            todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext);
         }
 
         Todo todo = TodoMapper.GetTodoFromTodoAddVm(vm);
         todos.Add(todo);
         
-        _sessionManager.Add(SessionKey, todos, HttpContext);
+        _sessionManager.Add(TodosSessionKey, todos, HttpContext);
         
         return RedirectToAction(nameof(Index));
     }
