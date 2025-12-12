@@ -12,7 +12,7 @@ public class TodosController : Controller
     const string TodosSessionKey = "todos";
     ISessionManager _sessionManager;
 
-    public TodosController(ISessionManager sessionManager, IAuthService authService)
+    public TodosController(ISessionManager sessionManager)
     {
         _sessionManager = sessionManager;
     }
