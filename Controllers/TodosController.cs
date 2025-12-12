@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using todos_mvc_dotnet.Filters;
 using todos_mvc_dotnet.Mappers;
 using todos_mvc_dotnet.Models;
 using todos_mvc_dotnet.Services;
@@ -10,22 +11,21 @@ public class TodosController : Controller
 {
     const string TodosSessionKey = "todos";
     ISessionManager _sessionManager;
-    private IAuthService _authService;
 
     public TodosController(ISessionManager sessionManager, IAuthService authService)
     {
         _sessionManager = sessionManager;
-        _authService = authService;
     }
-    
+    // usage of custom filter attribute for authentication
+    [Auth]
     public IActionResult Index()
     {
         
         // we check auth status using this service for now before migrating to filter attribute
-        if (!_authService.IsAuthenticated(HttpContext))
+        /*if (!_authService.IsAuthenticated(HttpContext))
         {
             return RedirectToAction("Login", "Auth");
-        }
+        }*/
         
         //possible runtime error if the session data is emplty or not a list of todos without adding new List<To-do>()
         List<Todo> todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext) ?? new List<Todo>();
