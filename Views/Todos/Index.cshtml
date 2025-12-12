@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
-<html>
+<!-- a work around to change the theme i will fix this later -->
+<html data-bs-theme="@ViewBag.Theme">
 <head>
     <title>todolist</title>
 </head>
@@ -8,6 +9,15 @@
 <div>
     The list of todos goes here
     there are @ViewBag.count todos.
+    <p>Current theme: @ViewBag.Theme</p>
+    <form asp-action="ToggleTheme" method="post">
+        <input type="hidden" name="theme" value="@(ViewBag.Theme == "dark" ? "light" : "dark")" />
+        <button type="submit" class="btn btn-secondary">
+            Switch to @(ViewBag.Theme == "dark" ? "Light" : "Dark") Mode
+        </button>
+    </form>
 </div>
 </body>
 </html>
+
+<!-- a js script needed if we wanna change the theme without reloading the page -->

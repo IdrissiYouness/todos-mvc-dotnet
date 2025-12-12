@@ -7,14 +7,17 @@ using todos_mvc_dotnet.ViewModels;
 
 namespace todos_mvc_dotnet.Controllers;
 
+[Theme]
 public class TodosController : Controller
 {
     const string TodosSessionKey = "todos";
     ISessionManager _sessionManager;
+    IThemeService _themeService;
 
-    public TodosController(ISessionManager sessionManager, IAuthService authService)
+    public TodosController(ISessionManager sessionManager, IThemeService themeService)
     {
         _sessionManager = sessionManager;
+        _themeService = themeService;
     }
     // usage of custom filter attribute for authentication
     [Auth]
@@ -61,6 +64,13 @@ public class TodosController : Controller
         
         _sessionManager.Add(TodosSessionKey, todos, HttpContext);
         
+        return RedirectToAction(nameof(Index));
+    }
+    
+    [HttpPost]
+    public IActionResult ToggleTheme(string theme)
+    {
+        _themeService.SetTheme(HttpContext, theme);
         return RedirectToAction(nameof(Index));
     }
 }

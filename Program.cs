@@ -15,6 +15,7 @@ builder.Services.AddSession(options => {
 // dependency injection here
 builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IAuthService,AuthService>();
+builder.Services.AddScoped<IThemeService, ThemeService>();
 var app = builder.Build();
 // Middlewares here
 // Configure the HTTP request pipeline.
