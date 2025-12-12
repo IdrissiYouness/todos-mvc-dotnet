@@ -26,7 +26,9 @@ public class TodosController : Controller
         {
             return RedirectToAction("Login", "Auth");
         }
-        List<Todo> todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext);
+        
+        //possible runtime error if the session data is emplty or not a list of todos without adding new List<To-do>()
+        List<Todo> todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext) ?? new List<Todo>();
         ViewBag.count = todos.Count;
         return View();
     }

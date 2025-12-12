@@ -12,6 +12,15 @@ public class SessionManager : ISessionManager
 
     public T Get<T>(string key, HttpContext context)
     {
-        return JsonSerializer.Deserialize<T>(context.Session.GetString(key) ?? "[]");
+        //replaced the older logic with proper null check rather than init with [] as default
+        
+        var sessionValue = context.Session.GetString(key);
+        
+        if (string.IsNullOrEmpty(sessionValue))
+        {
+            return default(T);
+        }
+        
+        return JsonSerializer.Deserialize<T>(sessionValue);
     }
 }
