@@ -14,4 +14,18 @@ public class TodoMapper
             DateLimite = vm.DateLimite,
         };
     }
+    
+    public static Todo GetTodoFromTodoEditVm(TodoEditVm vm)
+    {
+        return new Todo
+        {
+            Libelle = vm.Libelle,
+            Description = vm.Description,
+            DateLimite = vm.DateLimite,
+            State = vm.State
+        };
+    }
+    
+    // todo: turn those typical mappers into generic mappers with reflection
+    
 }

@@ -1,0 +1,48 @@
+@model todos_mvc_dotnet.ViewModels.TodoEditVm
+
+<!DOCTYPE html>
+<html data-bs-theme="@ViewBag.Theme">
+<head>
+    <title>Edit Todo</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-4">Edit Todo</h1>
+
+    <form asp-controller="Todos" asp-action="Edit" asp-route-id="@ViewBag.TodoId" method="post">
+        <div class="mb-3">
+            <label asp-for="Libelle" class="form-label"></label>
+            <input asp-for="Libelle" type="text" class="form-control" style="max-width: 400px;" />
+            <span asp-validation-for="Libelle" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" rows="4" class="form-control" style="max-width: 400px;"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DateLimite" class="form-label"></label>
+            <input asp-for="DateLimite" type="date" class="form-control" style="max-width: 400px;" />
+            <span asp-validation-for="DateLimite" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="State" class="form-label"></label>
+            <select asp-for="State" class="form-select" style="max-width: 400px;">
+                <option value="0">Todo</option>
+                <option value="1">Doing</option>
+                <option value="2">Done</option>
+            </select>
+            <span asp-validation-for="State" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-controller="Todos" asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

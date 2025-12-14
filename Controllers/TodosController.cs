@@ -34,10 +34,16 @@ public class TodosController : Controller
         //possible runtime error if the session data is emplty or not a list of todos without adding new List<To-do>()
         List<Todo> todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext) ?? new List<Todo>();
         ViewBag.count = todos.Count;
+        ViewBag.Todos = todos;
         return View();
     }
 
     public IActionResult Add()
+    {
+        return View();
+    }
+
+    public IActionResult Edit()
     {
         return View();
     }
@@ -65,6 +71,27 @@ public class TodosController : Controller
         
         _sessionManager.Add(TodosSessionKey, todos, HttpContext);
         
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    public IActionResult Edit(TodoEditVm vm, int id)
+    {
+        if (!ModelState.IsValid)
+        {
+            ViewBag.TodoId = id;
+            return View(vm);
+        }
+        
+        List<Todo> todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext);
+
+        if (id < 0 || id >= todos.Count)
+        {
+            return NotFound();
+        }
+        
+        todos[id] = TodoMapper.GetTodoFromTodoEditVm(vm); 
+        _sessionManager.Add(TodosSessionKey, todos, HttpContext);
         return RedirectToAction(nameof(Index));
     }
     

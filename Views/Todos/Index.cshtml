@@ -7,15 +7,48 @@
 </head>
 <body>
 <div>
-    The list of todos goes here
+    <h1>Todo List</h1>
     there are @ViewBag.count todos.
     <p>Current theme: @ViewBag.Theme</p>
     <form asp-action="ToggleTheme" method="post">
-        <input type="hidden" name="theme" value="@(ViewBag.Theme == "dark" ? "light" : "dark")" />
+        <input type="hidden" name="theme" value="@(ViewBag.Theme == "dark" ? "light" : "dark")"/>
         <button type="submit" class="btn btn-secondary">
             Switch to @(ViewBag.Theme == "dark" ? "Light" : "Dark") Mode
         </button>
     </form>
+    <a asp-action="Add" class="btn btn-primary mb-3">Add New Todo</a>
+    @if(ViewBag.count > 0)
+    {
+        List<Todo> todos = ViewBag.Todos;
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Libelle</th>
+                <th>Description</th>
+                <th>Date Limite</th>
+                <th>State</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            @for(int i = 0; i < todos.Count; i++)
+            {
+                <tr>
+                    <td>@todos[i].Libelle</td>
+                    <td>@todos[i].Description</td>
+                    <td>@todos[i].DateLimite.ToShortDateString()</td>
+                    <td>@todos[i].State</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@i" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@i" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this todo?');">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
 </div>
 </body>
 </html>
