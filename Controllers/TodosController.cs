@@ -77,6 +77,7 @@ public class TodosController : Controller
     [HttpPost]
     public IActionResult Edit(TodoEditVm vm, int id)
     {
+        // id here is referencing the index of the to-do in the list stored in session
         if (!ModelState.IsValid)
         {
             ViewBag.TodoId = id;
@@ -91,6 +92,21 @@ public class TodosController : Controller
         }
         
         todos[id] = TodoMapper.GetTodoFromTodoEditVm(vm); 
+        _sessionManager.Add(TodosSessionKey, todos, HttpContext);
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    public IActionResult Delete(int id)
+    {
+        List<Todo> todos = _sessionManager.Get<List<Todo>>(TodosSessionKey, HttpContext);
+
+        if (id < 0 || id >= todos.Count)
+        {
+            return NotFound();
+        }
+        
+        todos.RemoveAt(id);
         _sessionManager.Add(TodosSessionKey, todos, HttpContext);
         return RedirectToAction(nameof(Index));
     }
