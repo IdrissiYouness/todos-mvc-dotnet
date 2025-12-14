@@ -16,6 +16,7 @@ builder.Services.AddSession(options => {
 builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IAuthService,AuthService>();
 builder.Services.AddScoped<IThemeService, ThemeService>();
+builder.Services.AddScoped<ILogService, LogService>();
 var app = builder.Build();
 // Middlewares here
 // Configure the HTTP request pipeline.

@@ -8,6 +8,7 @@ using todos_mvc_dotnet.ViewModels;
 namespace todos_mvc_dotnet.Controllers;
 
 [Theme]
+[ActionLog]
 public class TodosController : Controller
 {
     const string TodosSessionKey = "todos";
